@@ -1,0 +1,24 @@
+name: Upbit Bithumb Unified Scanner
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  run-scanner:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 코드 가져오기
+        uses: actions/checkout@v4
+
+      - name: 파이썬 설치
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 필수 도구 설치
+        run: pip install -r requirements.txt
+
+      - name: 업비트+빗썸 스캐너 실행
+        run: python unified_scanner.py
